@@ -1,0 +1,21 @@
+name = "lean-hpc"
+version = "0.2.0"
+description = "LeanHPC: a Lean 4 framework for generating end-to-end verified, high-performance standalone C kernels"
+defaultTargets = ["LeanHPC", "Audit", "lhpc"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LeanHPC"
+
+# Axiom audit of all headline theorems (fails the build on sorry/native_decide/axioms).
+[[lean_lib]]
+name = "Audit"
+roots = ["LeanHPC.Audit"]
+
+# Code generator: emits verified kernels as standalone C sources/headers.
+[[lean_exe]]
+name = "lhpc"
+root = "Main"

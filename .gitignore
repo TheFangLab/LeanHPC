@@ -1,0 +1,8 @@
+/.lake/
+/build/
+/bench/
+/third_party/
+*.o
+*.so
+*.a
+__pycache__/
